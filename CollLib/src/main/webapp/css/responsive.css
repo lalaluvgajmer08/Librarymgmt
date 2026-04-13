@@ -1,0 +1,191 @@
+/* ============================================================
+   CollLib — Responsive Design (Media Queries + Flexbox)
+   No Bootstrap — CSS Flexbox and CSS Grid only
+   ============================================================ */
+
+/* ─── Tablet (up to 1024px) ────────────────────────────────── */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+/* ─── Small Tablet (up to 768px) ──────────────────────────── */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 0px;
+    }
+
+    /* Sidebar hidden on mobile */
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--transition-base);
+        width: 260px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-xl);
+    }
+
+    /* Overlay for sidebar */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 150;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Navbar adjustments */
+    .navbar {
+        left: 0;
+    }
+
+    .hamburger {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 1.2rem;
+    }
+
+    /* Main content */
+    .main-content {
+        margin-left: 0;
+        padding: var(--space-md);
+        padding-top: calc(var(--navbar-height) + var(--space-md));
+    }
+
+    /* Stats grid becomes 2 column */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+    }
+
+    /* Book grid */
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+    }
+
+    /* Tables scroll horizontally */
+    .table-container {
+        overflow-x: auto;
+    }
+
+    /* Form rows stack */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Page header */
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    /* Hide user name on mobile navbar */
+    .navbar-user .user-name {
+        display: none;
+    }
+}
+
+/* ─── Phone (up to 480px) ──────────────────────────────────── */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: var(--space-md);
+    }
+
+    .card {
+        padding: var(--space-md);
+    }
+
+    .navbar-search {
+        max-width: 200px;
+    }
+
+    .btn-lg {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+}
+
+/* ─── Desktop hamburger hidden ─────────────────────────────── */
+.hamburger {
+    display: none;
+}
+
+/* ─── Landing page responsive ──────────────────────────────── */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2rem !important;
+    }
+}
+
+/* ─── Print Styles ─────────────────────────────────────────── */
+@media print {
+    .sidebar, .navbar, .btn, .hamburger {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .card {
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+}

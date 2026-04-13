@@ -1,0 +1,276 @@
+/* ============================================================
+   CollLib — Authentication Pages (Login & Register)
+   Split-screen design with gradient illustration
+   ============================================================ */
+
+.auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+/* ─── Left Panel: Illustration ─────────────────────────────── */
+.auth-illustration {
+    flex: 1;
+    background: linear-gradient(135deg, #0B0F1A 0%, #1a1440 30%, #2d1b69 60%, #4338CA 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-illustration::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+    top: 20%;
+    left: 30%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.auth-illustration::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, transparent 70%);
+    bottom: 20%;
+    right: 20%;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+.auth-illustration .brand {
+    z-index: 1;
+    text-align: center;
+}
+
+.auth-illustration .brand-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto var(--space-xl);
+    box-shadow: var(--shadow-glow);
+}
+
+.auth-illustration .brand h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #fff, var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-md);
+}
+
+.auth-illustration .brand p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    max-width: 380px;
+}
+
+.auth-illustration .features-list {
+    z-index: 1;
+    margin-top: var(--space-3xl);
+}
+
+.auth-illustration .features-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--space-md);
+    font-size: 0.95rem;
+}
+
+.auth-illustration .features-list li .check {
+    width: 24px;
+    height: 24px;
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* ─── Right Panel: Form ────────────────────────────────────── */
+.auth-form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl);
+    max-width: 580px;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 440px;
+    animation: fadeIn 0.5s ease;
+}
+
+.auth-form-container h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-xs);
+}
+
+.auth-form-container .auth-subtitle {
+    color: var(--text-muted);
+    margin-bottom: var(--space-2xl);
+    font-size: 0.95rem;
+}
+
+.auth-form-container .form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.auth-form-container .form-control {
+    padding: 0.8rem 1rem;
+    background: var(--surface);
+}
+
+.auth-form-container .form-control:focus {
+    background: var(--bg);
+}
+
+.auth-form-container .password-toggle {
+    position: relative;
+}
+
+.auth-form-container .password-toggle .toggle-btn {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+    font-size: 0.85rem;
+}
+
+.auth-options label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.auth-options label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+}
+
+.auth-options a {
+    color: var(--primary-light);
+    font-weight: 500;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    margin-bottom: var(--space-lg);
+}
+
+.auth-divider {
+    text-align: center;
+    color: var(--text-dimmed);
+    font-size: 0.85rem;
+    margin: var(--space-lg) 0;
+}
+
+.auth-divider span {
+    background: var(--bg);
+    padding: 0 var(--space-md);
+    position: relative;
+}
+
+.auth-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--primary-light);
+    font-weight: 600;
+}
+
+/* ─── Form Section Titles (Register) ──────────────────────── */
+.form-section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dimmed);
+    font-weight: 600;
+    margin: var(--space-xl) 0 var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--border);
+}
+
+/* ─── Error List ───────────────────────────────────────────── */
+.error-list {
+    background: var(--danger-bg);
+    border-left: 4px solid var(--danger);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.error-list li {
+    color: var(--danger);
+    font-size: 0.85rem;
+    padding: 0.2rem 0;
+}
+
+.error-list li::before {
+    content: '⚠ ';
+}
+
+/* ─── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .auth-wrapper {
+        flex-direction: column;
+    }
+
+    .auth-illustration {
+        min-height: 250px;
+        padding: var(--space-xl);
+    }
+
+    .auth-illustration .features-list {
+        display: none;
+    }
+
+    .auth-form-panel {
+        max-width: 100%;
+        padding: var(--space-xl);
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
